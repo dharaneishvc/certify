@@ -1,0 +1,10 @@
+{
+  "name": "Certify",
+  "shortName": "Certify",
+  "description": "Issue, hold and verify digital certificates. Any organisation can issue; anyone can check one.",
+  "contact": "help@certify.example",
+  "logo": "logo.svg",
+  "themeColor": "#4338ca",
+  "timeZone": "Asia/Kolkata",
+  "sample": true
+}

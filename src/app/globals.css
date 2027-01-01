@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+/* Colours. --brand comes from site/site.json (set on <html>). */
+:root {
+  --brand: var(--brand-base, #1e40af);
+  --bg: #f8fafc;
+  --panel: #ffffff;
+  --text: #0f172a;
+  --muted: #5b6b81;
+  --line: #e2e8f0;
+  --soft: #f1f5f9;
+  --ok: #15803d;
+  --warn: #b45309;
+  --bad: #b91c1c;
+  --brand-soft: color-mix(in srgb, var(--brand) 10%, var(--panel));
+  --on-brand: #ffffff;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1120;
+    --panel: #111827;
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+    --line: #1f2937;
+    --soft: #172033;
+    --ok: #4ade80;
+    --warn: #fbbf24;
+    --bad: #f87171;
+    --brand: color-mix(in srgb, var(--brand-base, #1e40af) 55%, white);
+    --on-brand: #0b1120;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-soft: var(--soft);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+* {
+  scrollbar-width: thin;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@layer base {
+  a {
+    color: var(--brand);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 2px;
+  }
+
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* By default a fieldset is as wide as the widest table in it, so a phone page would scroll sideways. */
+  fieldset {
+    min-width: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply min-w-0 rounded-xl border border-line bg-panel p-4 sm:p-5;
+  }
+  .btn {
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-line bg-panel px-3.5 text-sm font-medium text-text no-underline transition-colors select-none hover:bg-soft disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-brand bg-brand text-on-brand hover:bg-brand hover:opacity-90;
+  }
+  .btn-danger {
+    @apply border-bad text-bad hover:bg-bad hover:text-white;
+  }
+  .btn-sm {
+    @apply min-h-8 px-2.5 text-xs;
+  }
+  .input {
+    @apply min-h-10 w-full rounded-lg border border-line bg-panel px-3 py-2 text-base text-text placeholder:text-muted sm:text-sm;
+  }
+  textarea.input {
+    @apply min-h-24 leading-relaxed;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium;
+  }
+  .hint {
+    @apply mt-1 text-xs text-muted;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full border border-line px-2 py-0.5 text-xs font-medium whitespace-nowrap;
+  }
+  .table-wrap {
+    @apply relative -mx-4 overflow-x-auto sm:mx-0;
+  }
+  .table {
+    @apply w-full border-collapse text-sm;
+  }
+  .table th {
+    @apply border-b border-line px-3 py-2 text-left text-xs font-semibold tracking-wide text-muted uppercase;
+  }
+  .table td {
+    @apply border-b border-line px-3 py-2 align-top;
+  }
+  .table tbody tr:hover {
+    @apply bg-soft;
+  }
+  .table .num {
+    @apply text-right tabular-nums whitespace-nowrap;
+  }
+  .alert {
+    @apply rounded-lg border px-3 py-2 text-sm;
+  }
+  .alert-ok {
+    @apply border-ok text-ok;
+  }
+  .alert-bad {
+    @apply border-bad text-bad;
+  }
+  .alert-warn {
+    @apply border-warn text-warn;
+  }
+}
+
+/* The certificate itself: the same on screen and on paper. --accent is the template's colour. */
+.cert {
+  --accent: var(--brand);
+  position: relative;
+  aspect-ratio: 297 / 210;
+  width: 100%;
+  container-type: inline-size;
+  background: #fffdf8;
+  color: #1c1917;
+  border: 1px solid #e7e5e4;
+  border-radius: 12px;
+  overflow: hidden;
+  font-family: Georgia, "Noto Serif", "Noto Serif Tamil", "Noto Serif Devanagari", "Times New Roman", serif;
+}
+.cert-frame {
+  position: absolute;
+  inset: 2.2cqi;
+  border: 0.35cqi solid var(--accent);
+  outline: 0.12cqi solid var(--accent);
+  outline-offset: 0.6cqi;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3cqi 5cqi 2.6cqi;
+  text-align: center;
+}
+.cert-issuer { font-size: 1.9cqi; letter-spacing: 0.08em; text-transform: uppercase; color: #44403c; }
+.cert-title { font-size: 4.4cqi; color: var(--accent); line-height: 1.15; font-weight: 700; }
+.cert-to { font-size: 1.6cqi; color: #57534e; font-style: italic; }
+.cert-name { font-size: 5cqi; line-height: 1.15; border-bottom: 0.15cqi solid #d6d3d1; padding: 0 3cqi 0.6cqi; overflow-wrap: anywhere; }
+.cert-body { font-size: 1.85cqi; line-height: 1.5; max-width: 80cqi; overflow-wrap: anywhere; white-space: pre-line; }
+.cert-foot { display: flex; width: 100%; align-items: flex-end; justify-content: space-between; gap: 2cqi; font-size: 1.35cqi; }
+.cert-sign { min-width: 0; flex: 0 1 18cqi; border-top: 0.12cqi solid #78716c; padding-top: 0.5cqi; overflow-wrap: anywhere; }
+.cert-qr { width: 9cqi; height: 9cqi; flex: none; }
+.cert-qr svg { width: 100%; height: 100%; }
+.cert-logo { height: 6cqi; width: auto; max-width: 20cqi; object-fit: contain; }
+.cert-stamp::after {
+  content: attr(data-stamp);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 700 11cqi/1 system-ui, sans-serif;
+  color: color-mix(in srgb, #b91c1c 30%, transparent);
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+
+@media print {
+  .no-print, header, footer, nav { display: none !important; }
+  body { background: white; color: black; padding: 0; }
+  a { color: black; text-decoration: none; }
+  .card { border: none; padding: 0; }
+  /* "Print or save as PDF": the certificate alone, filling one page. Its page sets the paper to A4 landscape; on other paper it is as wide as fits. */
+  .cert-print { position: fixed; inset: 0; margin: 0; }
+  .cert { width: min(100vw, 100vh * 297 / 210); border: none; border-radius: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
